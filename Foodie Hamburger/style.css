@@ -1,11 +1,11 @@
 * {
   box-sizing: border-box;
 }
-.main-content{
-overflow-x: hidden;
-height:100vh;
-  scroll-behavior: smooth;
 
+.main-content {
+  overflow-x: hidden;
+  height: 100vh;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -164,7 +164,6 @@ main {
     position: sticky;
     top: 0;
     z-index: 1000;
-
   }
   .header-content {
     min-height: 60px;
@@ -210,11 +209,11 @@ main {
     display: none;
   }
 
-  .go-to-top{
+  .go-to-top {
     font-size: 12px;
     margin-top: 40px;
   }
-  .footer-text{
+  .footer-text {
     font-size: 10px;
     margin-top: 40px;
   }
