@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrapper">
+
+    <!-- SCREEN 1: search -->
+    <section class="card" id="searchScreen">
+      <header class="card-header">
+        <h1>Weather App</h1>
+      </header>
+
+      <div class="card-body">
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Enter city name"
+            autocomplete="off"
+            aria-label="City name"
+          />
+          <ul class="suggestions" id="suggestions" role="listbox"></ul>
+        </div>
+        <p class="error" id="errorMsg" role="alert"></p>
+
+        <div class="divider"><span>or</span></div>
+
+        <button class="btn" id="locationBtn">Get Device Location</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: weather -->
+    <section class="card hidden" id="weatherScreen">
+      <header class="card-header">
+        <button class="back" id="backBtn" aria-label="Go back">&#8592;</button>
+        <h1>Weather App</h1>
+      </header>
+
+      <div class="weather-body">
+        <div class="icon" id="weatherIcon">⛅</div>
+        <div class="temp"><span id="temp">--</span><sup>°</sup>C</div>
+        <p class="desc" id="desc">--</p>
+        <p class="place"><span class="pin">&#128205;</span><span id="place">--</span></p>
+      </div>
+
+      <div class="details">
+        <div class="detail">
+          <span class="detail-icon">🌡️</span>
+          <div>
+            <p class="detail-value"><span id="feels">--</span>°C</p>
+            <p class="detail-label">Feels like</p>
+          </div>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">💧</span>
+          <div>
+            <p class="detail-value"><span id="humidity">--</span>%</p>
+            <p class="detail-label">Humidity</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

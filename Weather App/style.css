@@ -1,0 +1,283 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+:root {
+  --blue: #3fa9f5;
+  --blue-dark: #2d93de;
+  --text: #1c1c1c;
+  --muted: #8a8a8a;
+  --line: #e3e3e3;
+  --red: #e5383b;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 400px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  overflow: visible;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.card-header h1 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.back {
+  background: none;
+  border: none;
+  color: var(--blue);
+  font-size: 1.3rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* ---------- Search screen ---------- */
+.card-body {
+  padding: 20px;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+#cityInput {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--text);
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#cityInput::placeholder {
+  color: #b3b3b3;
+}
+
+#cityInput:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(63, 169, 245, 0.18);
+}
+
+#cityInput.invalid {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(229, 56, 59, 0.12);
+}
+
+.error {
+  color: var(--red);
+  font-size: 0.82rem;
+  margin-top: 8px;
+  min-height: 18px;
+  text-align: left;
+}
+
+/* Suggestions dropdown */
+.suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  max-height: 240px;
+  overflow-y: auto;
+  display: none;
+}
+
+.suggestions.show {
+  display: block;
+}
+
+.suggestions li {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  border-bottom: 1px solid #f1f1f1;
+  display: flex;
+  flex-direction: column;
+}
+
+.suggestions li:last-child {
+  border-bottom: none;
+}
+
+.suggestions li small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.suggestions li:hover,
+.suggestions li.active {
+  background: #eaf5ff;
+}
+
+.suggestions li.loading {
+  color: var(--muted);
+  cursor: default;
+  text-align: center;
+}
+
+.suggestions li.loading:hover {
+  background: none;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.btn {
+  width: 100%;
+  height: 50px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--blue-dark);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ---------- Weather screen ---------- */
+.weather-body {
+  text-align: center;
+  padding: 28px 20px 24px;
+}
+
+.icon {
+  font-size: 5.5rem;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.temp {
+  font-size: 3.6rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.temp sup {
+  font-size: 2.4rem;
+  margin: 0 2px 0 4px;
+}
+
+.desc {
+  margin-top: 8px;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.place {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pin {
+  font-size: 0.85rem;
+}
+
+.details {
+  display: flex;
+  border-top: 1px solid var(--line);
+}
+
+.detail {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 8px;
+}
+
+.detail + .detail {
+  border-left: 1px solid var(--line);
+}
+
+.detail-icon {
+  font-size: 1.8rem;
+}
+
+.detail-value {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.detail-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+@media (max-width: 420px) {
+  .temp { font-size: 3rem; }
+  .icon { font-size: 4.5rem; }
+}
