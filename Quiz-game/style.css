@@ -1,0 +1,153 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #fff;
+  margin: 0;
+  font-family: "poppins", sans-serif;
+  padding: 20px 80px;
+}
+
+.container {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.quiz-time {
+  max-width: 30rem;
+}
+
+.start-now {
+  max-width: 15rem;
+  /* max-width: 500px; */
+  transition: transform 0.1s ease-in;
+}
+.start-now:hover {
+  transform: scale(1.05);
+}
+
+.footer {
+  text-align: center;
+}
+
+.quiz-body {
+  animation: colorCycle 30s linear forwards;
+}
+
+@keyframes colorCycle {
+  0% {
+    background-color: #cce2c2;
+  }
+
+  50% {
+    background-color: #d4d69f8c;
+  }
+  100% {
+    background-color: #dbadad;
+  }
+}
+
+.header {
+  display: flex;
+}
+
+.quiz-logo {
+  max-width: 10rem;
+}
+
+.volume-btn {
+  position: absolute;
+  right: 90px;
+  top: 32px;
+  cursor: pointer;
+}
+
+.question {
+  /* max-width: 3rem; */
+  display: flex;
+  width: max-content;
+  /* justify-content: flex-end; */
+  margin-left: auto;
+  /* margin-right: 0; */
+  background-color: #fec33d;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.question span {
+  font-size: 35.25px;
+  font-weight: 600;
+}
+
+.quiz {
+  background-color: #fff;
+  padding: 30px;
+  margin-block: 20px;
+  box-shadow: 0px 0px 0px 5px rgb(253 242 242 / 27%);
+  border-radius: 10px;
+}
+
+.quiz h1 {
+  font-weight: 600;
+  font-size: 24px;
+}
+
+.timer {
+  display: flex;
+  width: max-content;
+  /* justify-content: flex-end; */
+  margin-left: auto;
+  /* margin-right: 0; */
+  background-color:rgba(53, 189, 58, 1);
+  padding: 10px;
+  border-radius: 10px;
+}
+.timer span {
+  font-size: 35.25px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.options {
+  margin-top: 25px;
+  background-color: #f5f5f5ae;
+  padding: 10px;
+  box-shadow: 0px 0px 0px 5px rgb(253 242 242 / 27%);
+}
+
+.btn {
+  background-color: #fff;
+  width: 100%;
+  font-weight: 600;
+  font-size: 24px;
+  border: none;
+  padding: 20px;
+  margin: 10px 0;
+  text-align: left;
+  border: solid 2px #d9d9d9;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn:hover{
+    background-color: rgba(25, 26, 25, 0.43);
+    color: white;
+    transform: scale(1.01);
+}
+
+.next-btn {
+    color: rgba(1, 171, 8, 1);
+    font-weight: 600;
+    font-size: 24px;
+    border: none;
+    background: none;
+    margin: 15px;
+    align-self: flex-end;
+    display: none;
+    margin-left: auto;
+    max-width: max-content;
+    /* margin-right: 0; */
+    cursor: pointer;
+}
